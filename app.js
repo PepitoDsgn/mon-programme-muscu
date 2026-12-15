@@ -195,11 +195,42 @@
       h('div', { class: 'chev' }, '›'));
   }
 
+  function orderedSessions() {
+    function rank(id) {
+      var r = 99;
+      Object.keys(P.week).forEach(function (k) {
+        if (P.week[k] === id) r = Math.min(r, (+k + 6) % 7);
+      });
+      return r;
+    }
+    return Object.keys(P.sessions).sort(function (a, b) { return rank(a) - rank(b); });
+  }
+
+  function sessionPreview(id) {
+    var s = P.sessions[id];
+    var card = h('div', { class: 'card accent' },
+      h('div', { class: 'row spread' }, h('h3', null, s.name), h('span', { class: 'pill' }, s.sub)));
+    if (s.type === 'strength') {
+      s.items.forEach(function (it) {
+        var e = P.exercises[it.ex];
+        card.append(h('button', { class: 'list-item prev', onclick: function () { openExercise(it.ex); } },
+          e.img ? h('img', { class: 'thumb sm', src: 'img/' + e.img + '/0.jpg', alt: '', loading: 'lazy' }) : null,
+          h('div', { class: 'grow' }, e.name),
+          h('div', { class: 'target' }, targetText(it, e))));
+      });
+    } else {
+      card.append(h('div', { class: 'detail' }, s.tip));
+    }
+    card.append(h('button', { class: 'btn primary block', style: 'margin-top:12px', onclick: function () { startSession(id); } }, 'Commencer cette séance'));
+    return card;
+  }
+
   function viewToday() {
     var now = new Date();
-    var planned = P.week[now.getDay()];
     var dates = weekDates();
     var t = today();
+    var selDate = ui.day && dates.indexOf(ui.day) >= 0 ? ui.day : t;
+    var planned = P.week[parseDate(selDate).getDay()];
     var wrap = h('div', { class: 'page' });
 
     wrap.append(
@@ -209,8 +240,14 @@
     var week = h('div', { class: 'week' });
     dates.forEach(function (d, i) {
       var done = store.sessions.some(function (s) { return s.date === d; });
-      week.append(h('div', { class: 'd' + (done ? ' done' : '') + (d === t ? ' today' : '') },
-        DAY_LETTERS[i], h('b', null, parseDate(d).getDate())));
+      var pid = P.week[parseDate(d).getDay()];
+      var ps = pid ? P.sessions[pid] : null;
+      var tag = !ps ? '😴' : (ps.type === 'strength' ? ps.name : ps.icon);
+      week.append(h('button', {
+        class: 'd' + (done ? ' done' : '') + (d === t ? ' today' : '') + (d === selDate ? ' sel' : ''),
+        'aria-label': cap(fmtDate(d, true)) + ' : ' + (ps ? ps.name : 'repos'),
+        onclick: function () { ui.day = d; render(); }
+      }, DAY_LETTERS[i], h('b', null, parseDate(d).getDate()), h('span', { class: 'tag' }, tag)));
     });
     wrap.append(week);
 
@@ -229,15 +266,21 @@
           h('div', { class: 'row', style: 'margin-top:12px' },
             h('button', { class: 'btn primary grow', onclick: function () { ui.view = 'session'; render(); window.scrollTo(0, 0); lock(); } }, 'Reprendre'),
             h('button', { class: 'btn danger', onclick: discardDraft }, 'Abandonner'))));
-    } else {
-      wrap.append(h('h2', null, 'Au programme aujourd\'hui'));
-      if (planned) wrap.append(sessionCard(planned, { accent: true }));
-      else wrap.append(h('div', { class: 'card' },
-        h('h3', null, 'Jour de repos 😴'),
-        h('div', { class: 'muted small' }, 'Récupération, étirements ou une bonne marche. Les muscles se construisent pendant le repos.')));
     }
 
-    var others = Object.keys(P.sessions).filter(function (id) { return id !== planned; });
+    wrap.append(h('h2', null, selDate === t ? 'Aujourd\'hui' : cap(fmtDate(selDate, true))));
+    store.sessions.filter(function (z) { return z.date === selDate; }).forEach(function (z) {
+      wrap.append(h('div', { class: 'card ok' },
+        h('div', { class: 'small', style: 'color:var(--ok);font-weight:700' }, '✓ Séance faite'),
+        h('h3', null, z.name),
+        h('div', { class: 'muted small' }, sessionSummary(z))));
+    });
+    if (planned) wrap.append(sessionPreview(planned));
+    else wrap.append(h('div', { class: 'card' },
+      h('h3', null, 'Jour de repos 😴'),
+      h('div', { class: 'muted small' }, 'Récupération, étirements ou une bonne marche. Les muscles se construisent pendant le repos.')));
+
+    var others = orderedSessions().filter(function (id) { return id !== planned; });
     wrap.append(h('h2', null, 'Faire une autre séance'));
     others.forEach(function (id) { wrap.append(sessionCard(id)); });
     return wrap;
@@ -658,7 +701,7 @@
     var wrap = h('div', { class: 'page' }, h('h1', null, 'Programme'));
     wrap.append(h('div', { class: 'muted small' }, 'Touche un exercice pour voir comment le faire.'));
 
-    Object.keys(P.sessions).forEach(function (id) {
+    orderedSessions().forEach(function (id) {
       var s = P.sessions[id];
       var card = h('div', { class: 'card' },
         h('div', { class: 'row spread' }, h('h3', null, s.name),

@@ -65,9 +65,16 @@ h3 { font-size: 16px; margin: 0; }
 /* semaine */
 .week { display: flex; gap: 6px; margin: 4px 0 8px; }
 .week .d {
-  flex: 1; text-align: center; padding: 8px 0; border-radius: 12px;
+  flex: 1; min-width: 0; text-align: center; padding: 8px 0 6px; border-radius: 12px;
   background: var(--card); border: 1px solid var(--line); font-size: 12px; color: var(--muted);
 }
+.week .d .tag { display: block; font-size: 10px; line-height: 1.2; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.week .d.sel { background: var(--accent); border-color: var(--accent); color: #1a0d00; }
+.week .d.sel b { color: #1a0d00; }
+.week .d.sel.done { background: var(--accent); }
+.list-item.prev { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; text-align: left; }
+.list-item.prev:last-of-type { border-bottom: 0; }
+.thumb.sm { width: 44px; height: 44px; border-radius: 10px; }
 .week .d b { display: block; font-size: 15px; color: var(--text); }
 .week .d.done { background: var(--ok-dim); border-color: var(--ok); }
 .week .d.done b::after { content: " ✓"; color: var(--ok); }
