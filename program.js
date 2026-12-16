@@ -278,19 +278,90 @@ window.PROGRAM = {
         "Remonte les genoux vers la poitrine en décollant le bassin.",
         "Redescends sans lâcher, bas du dos au sol."
       ]
+    },
+
+    // Avant-bras / bras de fer (kettlebell). Le poids saisi est celui de la kettlebell.
+    kb_wrist_curl: {
+      name: "Flexion de poignet kettlebell (paume vers le haut)",
+      img: "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl",
+      muscles: "Fléchisseurs de l'avant-bras · grip",
+      inc: 2, rest: 60,
+      tips: [
+        "Assis, avant-bras posé sur la cuisse, poignet dans le vide, paume vers le haut.",
+        "Laisse la kettlebell rouler jusqu'au bout des doigts, puis enroule le poignet à fond vers toi.",
+        "C'est le geste qui « referme » la main au bras de fer : va chercher l'amplitude, pas la charge. Par bras."
+      ]
+    },
+    kb_reverse_wrist_curl: {
+      name: "Extension de poignet kettlebell (paume vers le bas)",
+      img: "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl",
+      muscles: "Extenseurs de l'avant-bras",
+      inc: 2, rest: 60,
+      tips: [
+        "Même position, mais paume vers le bas.",
+        "Relève le dos de la main le plus haut possible, redescends en 2 secondes.",
+        "Commence léger : ce muscle protège le coude et équilibre les fléchisseurs. Par bras."
+      ]
+    },
+    kb_pronation: {
+      name: "Pronation kettlebell (rotation vers l'intérieur)",
+      img: "Dumbbell_Lying_Pronation",
+      muscles: "Pronateurs · avant-bras",
+      inc: 2, rest: 60,
+      tips: [
+        "Avant-bras calé sur un banc ou la cuisse, kettlebell tenue par la poignée, boule vers le haut.",
+        "Tourne lentement la main pour coucher la boule vers l'intérieur, puis reviens à la verticale.",
+        "Pour corser sans changer de kettlebell, tiens la poignée plus loin de la boule. Par bras."
+      ]
+    },
+    kb_supination: {
+      name: "Supination kettlebell (rotation vers l'extérieur)",
+      img: "Dumbbell_Lying_Supination",
+      muscles: "Supinateurs · biceps",
+      inc: 2, rest: 60,
+      tips: [
+        "Même position que la pronation, boule vers le haut.",
+        "Tourne la main pour coucher la boule vers l'extérieur, puis reviens à la verticale.",
+        "Mouvement lent et contrôlé, sans bouger le coude. Par bras."
+      ]
+    },
+    kb_hammer_curl: {
+      name: "Curl marteau kettlebell",
+      img: "Hammer_Curls",
+      muscles: "Brachio-radial · biceps · avant-bras",
+      inc: 2, rest: 75,
+      tips: [
+        "Debout, kettlebell tenue par la poignée, pouce vers le haut, coude collé au corps.",
+        "Monte jusqu'à l'épaule sans balancer le buste.",
+        "Redescends en 2 secondes. Par bras."
+      ]
+    },
+    kb_farmer_walk: {
+      name: "Marche du fermier (kettlebells)",
+      img: "Farmers_Walk",
+      muscles: "Grip · avant-bras · trapèzes · gainage",
+      unit: "s", rest: 75,
+      tips: [
+        "Une kettlebell lourde dans chaque main, bras tendus, épaules basses.",
+        "Marche à petits pas, buste droit, en serrant fort les poignées.",
+        "Note la durée. Quand tu tiens le haut de la fourchette, prends des kettlebells plus lourdes."
+      ]
     }
   },
 
   sessions: {
     haut_a: {
-      type: "strength", name: "Haut A", sub: "Poussée dominante", minutes: 55,
+      type: "strength", name: "Haut A", sub: "Poussée dominante + avant-bras", minutes: 65,
       items: [
         { ex: "chest_press", sets: 3, reps: [8, 10] },
         { ex: "lat_pulldown", sets: 3, reps: [8, 10] },
         { ex: "shoulder_press", sets: 3, reps: [8, 10] },
         { ex: "seated_row", sets: 3, reps: [10, 12] },
         { ex: "lateral_raise", sets: 3, reps: [12, 15] },
-        { ex: "triceps_pushdown", sets: 3, reps: [10, 12] }
+        { ex: "triceps_pushdown", sets: 3, reps: [10, 12] },
+        { ex: "kb_wrist_curl", sets: 3, reps: [12, 15] },
+        { ex: "kb_pronation", sets: 3, reps: [10, 12] },
+        { ex: "kb_farmer_walk", sets: 3, reps: [30, 45] }
       ]
     },
     bas_a: {
@@ -306,14 +377,17 @@ window.PROGRAM = {
       ]
     },
     haut_b: {
-      type: "strength", name: "Haut B", sub: "Tirage dominant", minutes: 55,
+      type: "strength", name: "Haut B", sub: "Tirage dominant + avant-bras", minutes: 65,
       items: [
         { ex: "close_pulldown", sets: 4, reps: [6, 10] },
         { ex: "incline_chest_press", sets: 3, reps: [10, 12] },
         { ex: "iso_row", sets: 3, reps: [8, 10] },
         { ex: "face_pull", sets: 3, reps: [12, 15] },
         { ex: "biceps_curl", sets: 3, reps: [10, 12] },
-        { ex: "cable_crunch", sets: 3, reps: [12, 15] }
+        { ex: "cable_crunch", sets: 3, reps: [12, 15] },
+        { ex: "kb_reverse_wrist_curl", sets: 3, reps: [12, 15] },
+        { ex: "kb_supination", sets: 3, reps: [10, 12] },
+        { ex: "kb_hammer_curl", sets: 3, reps: [10, 12] }
       ]
     },
     bas_b: {

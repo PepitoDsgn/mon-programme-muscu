@@ -8,6 +8,7 @@ progression par exercice, suivi du poids. Les données restent sur le téléphon
 
 - `index.html`, `style.css`, `app.js` : l'application
 - `program.js` : le programme (exercices, séries, répétitions, planning)
+- `food.js` : les recettes de l'onglet Repas (calories et protéines par portion)
 - `img/` : photos de départ et d'arrivée des exercices
 - `manifest.webmanifest`, `sw.js`, `icons/` : installation et mode hors-ligne
 

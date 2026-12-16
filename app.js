@@ -107,6 +107,7 @@
     else if (ui.tab === 'program') el = viewProgram();
     else if (ui.tab === 'history') el = viewHistory();
     else if (ui.tab === 'weight') el = viewWeight();
+    else if (ui.tab === 'food') el = viewFood();
     else { ui.view = null; el = viewToday(); }
     root.appendChild(el);
     document.querySelectorAll('#nav button').forEach(function (b) {
@@ -561,6 +562,26 @@
     m.hidden = false;
   }
 
+  function openRecipe(r) {
+    var m = $('#modal');
+    m.replaceChildren();
+    clearInterval(modalIv);
+    m.append(h('div', { class: 'sheet', role: 'dialog', 'aria-label': r.name },
+      h('div', { class: 'row spread' },
+        h('h3', { style: 'font-size:20px' }, r.icon + ' ' + r.name),
+        h('button', { class: 'btn small ghost', onclick: closeModal }, 'Fermer')),
+      h('div', { class: 'stats' },
+        h('div', { class: 'stat' }, h('b', null, r.kcal), h('span', null, 'kcal / portion')),
+        h('div', { class: 'stat' }, h('b', null, r.prot + ' g'), h('span', null, 'protéines')),
+        h('div', { class: 'stat' }, h('b', null, r.minutes + ' min'), h('span', null, r.portions + ' portion' + (r.portions > 1 ? 's' : '')))),
+      h('div', { class: 'card ok small' }, r.light),
+      h('h2', null, 'Ingrédients'),
+      h('ul', { class: 'tips' }, r.ingredients.map(function (t) { return h('li', null, t); })),
+      h('h2', null, 'Préparation'),
+      h('ol', { class: 'tips' }, r.steps.map(function (t) { return h('li', null, t); }))));
+    m.hidden = false;
+  }
+
   /* ---------- minuteur de repos ---------- */
 
   var rest = { end: 0, iv: null };
@@ -777,6 +798,29 @@
     stopRest();
     toast('Données effacées');
     render();
+  }
+
+  /* ---------- écran « Repas » ---------- */
+
+  function viewFood() {
+    var F = window.FOOD;
+    var wrap = h('div', { class: 'page' }, h('h1', null, 'Alimentation'),
+      h('div', { class: 'card accent' },
+        h('h3', null, 'Manger beaucoup, pour peu de calories'),
+        h('ul', { class: 'tips small' }, F.tips.map(function (t) { return h('li', null, t); }))));
+    var cats = [];
+    F.recipes.forEach(function (r) { if (cats.indexOf(r.cat) < 0) cats.push(r.cat); });
+    cats.forEach(function (c) {
+      wrap.append(h('h2', null, c), h('div', { class: 'card' }, F.recipes.filter(function (r) { return r.cat === c; }).map(function (r) {
+        return h('button', { class: 'list-item prev', onclick: function () { openRecipe(r); } },
+          h('div', { class: 'thumb sm empty', style: 'padding:0;font-size:24px', 'aria-hidden': 'true' }, r.icon),
+          h('div', { class: 'grow' }, r.name, h('div', { class: 'muted small' }, r.minutes + ' min · ' + r.prot + ' g de protéines')),
+          h('div', { class: 'target' }, r.kcal + ' kcal'));
+      })));
+    });
+    wrap.append(h('div', { class: 'muted small', style: 'margin:16px 0' },
+      'Valeurs par portion, approximatives : elles varient selon les marques.'));
+    return wrap;
   }
 
   /* ---------- écran « Historique » ---------- */
